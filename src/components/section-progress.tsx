@@ -12,7 +12,6 @@ const sections: Section[] = [
   { id: "work", label: "Selected work" },
   { id: "about", label: "About" },
   { id: "skills", label: "Skills" },
-  { id: "capabilities", label: "Capabilities" },
   { id: "contact", label: "Contact" },
 ];
 

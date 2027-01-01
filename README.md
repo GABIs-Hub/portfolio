@@ -23,11 +23,13 @@ npm run build
 
 ## Architecture
 
-- `src/app/layout.tsx` sets metadata, the fonts, structured data, and shared client behavior; the homepage also mounts focused client islands for the cursor, scroll reveal, intro splash, actions, section progress navigation, and a restrained transform-only hero parallax layer.
-- `src/app/page.tsx` is the server-rendered homepage: hero, selected work, about, skills, capabilities, contact.
+- `src/app/layout.tsx` sets metadata, the fonts, structured data, and shared client behavior; the homepage also mounts focused client islands for the cursor, scroll reveal, intro splash, actions, and section progress navigation.
+- `src/app/page.tsx` is the server-rendered homepage: hero, selected work, about and experience, skills, contact.
 - `src/app/work/[slug]/page.tsx` renders typed static case-study pages for selected projects.
 - `src/app/globals.css` holds the design tokens (colour, type scale, spacing, radius, motion) and all component styles.
-- `src/lib/site.ts` is the single typed content source. Edit copy, projects, and links here.
+- `src/lib/site.ts` is the single typed content source. Edit copy, projects, and links here. `featured` projects ask a question on the homepage and answer it in the case study; the others are listed under "More projects". Mark client work `confidential`, and never add the client's name, link, or screens.
+- `src/lib/og.tsx` draws the share images that LinkedIn and WhatsApp show. Each page has its own `opengraph-image.tsx`.
+- `public/work` holds screenshots and recordings. They use sample data only, and videos load only when played.
 - `src/components` contains small UI pieces. Client components are `mobile-nav`, `cursor-blob`, `reveal-observer`, `external-action-link`, `intro-splash`, and `section-progress`.
 - `docs/technical-architecture.md` records decisions and extension points.
 

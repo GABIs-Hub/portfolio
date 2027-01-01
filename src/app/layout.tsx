@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { Analytics } from "@vercel/analytics/next";
 import { Overpass, Quicksand } from "next/font/google";
 
 import { CursorBlob } from "@/components/cursor-blob";
@@ -53,20 +54,11 @@ export const metadata: Metadata = {
     siteName: siteConfig.siteName,
     title: siteConfig.title,
     description: siteConfig.description,
-    images: [
-      {
-        url: "/og-image.png",
-        width: 1200,
-        height: 630,
-        alt: `${siteConfig.name}, software engineer building Flutter mobile and full-stack products`,
-      },
-    ],
   },
   twitter: {
     card: "summary_large_image",
     title: siteConfig.title,
     description: siteConfig.description,
-    images: ["/og-image.png"],
   },
 };
 
@@ -147,6 +139,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         {children}
         <CursorBlob />
         <RevealObserver />
+        <Analytics />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}
