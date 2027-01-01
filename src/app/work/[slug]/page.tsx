@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { redirect } from "next/navigation";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 
 import { ExternalActionLink } from "@/components/external-action-link";
+import { ProjectMedia } from "@/components/project-media";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { projects, siteConfig } from "@/lib/site";
 
@@ -34,24 +35,17 @@ export async function generateMetadata({ params }: WorkPageProps): Promise<Metad
       siteName: siteConfig.siteName,
       locale: "en_US",
       type: "article",
-      images: [
-        {
-          url: "/og-image.png",
-          width: 1200,
-          height: 630,
-          alt: `${project.title} case study by ${siteConfig.name}`,
-        },
-      ],
     },
   };
 }
 
-/** Renders a project case study or delegates unknown slugs to the 404 route. */
+/** Renders a project case study. */
 export default async function WorkPage({ params }: WorkPageProps) {
   const { slug } = await params;
   const project = projects.find((item) => item.slug === slug);
 
-  if (!project) notFound();
+  // Old or mistyped case-study links land on the list of work instead of an error page.
+  if (!project) redirect("/#work");
   const projectIndex = projects.findIndex((item) => item.slug === project.slug);
   const previousProject = projects[(projectIndex - 1 + projects.length) % projects.length];
   const nextProject = projects[(projectIndex + 1) % projects.length];
@@ -86,6 +80,22 @@ export default async function WorkPage({ params }: WorkPageProps) {
             </ul>
           </header>
 
+          {project.featured ? (
+            <section className="answer" aria-labelledby="work-question">
+              <h2 id="work-question">{project.featured.question}</h2>
+              <p>{project.featured.answer}</p>
+            </section>
+          ) : null}
+
+          <div className="work-media">
+            <ProjectMedia project={project} />
+            {project.confidential ? (
+              <p className="confidential-note">
+                This was built for a client, so the name, screens and business details are private.
+              </p>
+            ) : null}
+          </div>
+
           <div className="work-content">
             <section aria-labelledby="work-problem">
               <h2 id="work-problem">The problem</h2>
@@ -101,18 +111,16 @@ export default async function WorkPage({ params }: WorkPageProps) {
               </ul>
             </section>
 
-            <section aria-labelledby="work-impact">
-              {project.impact && project.impact.length > 0 && (
-                <>
-                  <h2 id="work-impact">Evidence and impact</h2>
-                  <ul>
-                    {project.impact.map((item) => (
-                      <li key={item}>{item}</li>
-                    ))}
-                  </ul>
-                </>
-              )}
-            </section>
+            {project.impact?.length ? (
+              <section aria-labelledby="work-impact">
+                <h2 id="work-impact">Where it stands</h2>
+                <ul>
+                  {project.impact.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </section>
+            ) : null}
           </div>
 
           {project.href ? (
